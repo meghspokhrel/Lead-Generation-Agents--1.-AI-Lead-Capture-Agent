@@ -1,0 +1,4275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="AI Lead Capture Agent by OrionPulse — capture, organize and route high-intent leads automatically."
+  >
+
+  <meta name="theme-color" content="#070707">
+
+  <title>AI Lead Capture Agent — OrionPulse</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    /* =========================================================
+       ORIONPULSE — AI LEAD CAPTURE AGENT
+       DARK REVENUE INTELLIGENCE SYSTEM
+    ========================================================= */
+
+    :root {
+
+      --black: #050505;
+      --black-2: #080808;
+      --surface: #0d0d0d;
+      --surface-2: #111111;
+      --surface-3: #151515;
+
+      --ivory: #f3eee5;
+      --ivory-soft: #c9c2b7;
+      --muted: #77736d;
+
+      --brass: #c49a52;
+      --brass-light: #dfc078;
+
+      --green: #9dbd91;
+      --red: #bd8275;
+
+      --border: rgba(255,255,255,.085);
+      --border-brass: rgba(196,154,82,.35);
+
+      --max-width: 1180px;
+
+    }
+
+
+    /* =========================================================
+       RESET
+    ========================================================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+
+      background:
+
+        radial-gradient(
+          circle at 75% 5%,
+          rgba(196,154,82,.09),
+          transparent 28%
+        ),
+
+        radial-gradient(
+          circle at 5% 50%,
+          rgba(255,255,255,.025),
+          transparent 25%
+        ),
+
+        var(--black);
+
+      color: var(--ivory);
+
+      font-family: Inter, sans-serif;
+
+      line-height: 1.6;
+
+      overflow-x: hidden;
+
+    }
+
+
+    body::before {
+
+      content: "";
+
+      position: fixed;
+
+      inset: 0;
+
+      pointer-events: none;
+
+      opacity: .025;
+
+      background-image:
+
+        linear-gradient(
+          rgba(255,255,255,.5) 1px,
+          transparent 1px
+        ),
+
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,.5) 1px,
+          transparent 1px
+        );
+
+      background-size: 90px 90px;
+
+      z-index: 999;
+
+    }
+
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+
+    .container {
+
+      width: min(
+        var(--max-width),
+        calc(100% - 40px)
+      );
+
+      margin: auto;
+
+    }
+
+
+    .serif {
+      font-family: Fraunces, serif;
+    }
+
+
+    .mono {
+      font-family: "DM Mono", monospace;
+    }
+
+
+    /* =========================================================
+       NAVIGATION
+    ========================================================= */
+
+    nav {
+
+      position: fixed;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+
+      z-index: 1000;
+
+      border-bottom:
+        1px solid rgba(255,255,255,.065);
+
+      background:
+        rgba(5,5,5,.82);
+
+      backdrop-filter:
+        blur(24px);
+
+    }
+
+
+    .nav-inner {
+
+      min-height: 76px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+    }
+
+
+    .logo {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 11px;
+
+      font-weight: 700;
+
+      letter-spacing: -.045em;
+
+    }
+
+
+    .logo-mark {
+
+      width: 31px;
+      height: 31px;
+
+      border:
+        1px solid var(--brass);
+
+      border-radius: 50%;
+
+      display: grid;
+
+      place-items: center;
+
+    }
+
+
+    .logo-mark::before {
+
+      content: "";
+
+      width: 8px;
+      height: 8px;
+
+      background:
+        var(--brass);
+
+      border-radius: 50%;
+
+      box-shadow:
+        0 0 18px rgba(196,154,82,.75);
+
+    }
+
+
+    .nav-links {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 26px;
+
+    }
+
+
+    .nav-links a {
+
+      color:
+        var(--ivory-soft);
+
+      font-size:
+        .78rem;
+
+      transition:
+        .25s;
+
+    }
+
+
+    .nav-links a:hover {
+
+      color:
+        var(--ivory);
+
+    }
+
+
+    .nav-cta {
+
+      padding:
+        9px 16px;
+
+      border:
+        1px solid var(--border-brass);
+
+      border-radius:
+        999px;
+
+      background:
+        rgba(196,154,82,.06);
+
+      color:
+        var(--ivory) !important;
+
+    }
+
+
+    /* =========================================================
+       EYEBROW
+    ========================================================= */
+
+    .eyebrow {
+
+      display:
+        inline-flex;
+
+      align-items:
+        center;
+
+      gap:
+        9px;
+
+      color:
+        var(--brass-light);
+
+      font-size:
+        .65rem;
+
+      font-weight:
+        700;
+
+      letter-spacing:
+        .19em;
+
+      text-transform:
+        uppercase;
+
+    }
+
+
+    .eyebrow::before {
+
+      content:
+        "";
+
+      width:
+        24px;
+
+      height:
+        1px;
+
+      background:
+        var(--brass);
+
+    }
+
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero {
+
+      padding:
+        170px 0 100px;
+
+      min-height:
+        850px;
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+    }
+
+
+    .hero-grid {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap:
+        75px;
+
+      align-items:
+        center;
+
+    }
+
+
+    h1 {
+
+      font-family:
+        Fraunces,
+        serif;
+
+      font-size:
+        clamp(3.6rem,7vw,6.5rem);
+
+      line-height:
+        .92;
+
+      font-weight:
+        500;
+
+      letter-spacing:
+        -.06em;
+
+      margin:
+        23px 0;
+
+    }
+
+
+    h1 em {
+
+      color:
+        var(--brass-light);
+
+      font-style:
+        italic;
+
+    }
+
+
+    .hero-copy {
+
+      max-width:
+        610px;
+
+      color:
+        var(--ivory-soft);
+
+      font-size:
+        1.04rem;
+
+      line-height:
+        1.8;
+
+    }
+
+
+    .hero-actions {
+
+      display:
+        flex;
+
+      flex-wrap:
+        wrap;
+
+      gap:
+        11px;
+
+      margin-top:
+        31px;
+
+    }
+
+
+    .btn {
+
+      display:
+        inline-flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        center;
+
+      gap:
+        8px;
+
+      padding:
+        13px 20px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        999px;
+
+      cursor:
+        pointer;
+
+      transition:
+        .25s;
+
+    }
+
+
+    .btn-primary {
+
+      background:
+        var(--brass-light);
+
+      color:
+        #16120b;
+
+      border-color:
+        var(--brass-light);
+
+      font-weight:
+        700;
+
+    }
+
+
+    .btn-primary:hover {
+
+      transform:
+        translateY(-2px);
+
+      box-shadow:
+        0 15px 40px rgba(196,154,82,.18);
+
+    }
+
+
+    .btn-secondary {
+
+      background:
+        rgba(255,255,255,.025);
+
+      color:
+        var(--ivory);
+
+    }
+
+
+    .btn-secondary:hover {
+
+      background:
+        rgba(255,255,255,.07);
+
+    }
+
+
+    /* =========================================================
+       LEAD CAPTURE INTERFACE
+    ========================================================= */
+
+    .capture-console {
+
+      position:
+        relative;
+
+      min-height:
+        520px;
+
+      padding:
+        22px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        30px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,.055),
+          rgba(255,255,255,.012)
+        );
+
+      box-shadow:
+        0 35px 100px rgba(0,0,0,.45);
+
+      overflow:
+        hidden;
+
+    }
+
+
+    .capture-console::before {
+
+      content:
+        "";
+
+      position:
+        absolute;
+
+      width:
+        350px;
+
+      height:
+        350px;
+
+      right:
+        -150px;
+
+      top:
+        -160px;
+
+      background:
+        rgba(196,154,82,.13);
+
+      border-radius:
+        50%;
+
+      filter:
+        blur(80px);
+
+    }
+
+
+    .console-header {
+
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      align-items:
+        center;
+
+      padding:
+        8px 5px 18px;
+
+      border-bottom:
+        1px solid var(--border);
+
+    }
+
+
+    .console-title {
+
+      font-size:
+        .68rem;
+
+      text-transform:
+        uppercase;
+
+      letter-spacing:
+        .13em;
+
+      color:
+        var(--muted);
+
+    }
+
+
+    .system-status {
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      gap:
+        7px;
+
+      font-size:
+        .61rem;
+
+      color:
+        var(--green);
+
+      text-transform:
+        uppercase;
+
+      letter-spacing:
+        .09em;
+
+    }
+
+
+    .status-dot {
+
+      width:
+        7px;
+
+      height:
+        7px;
+
+      border-radius:
+        50%;
+
+      background:
+        var(--green);
+
+      box-shadow:
+        0 0 12px rgba(157,189,145,.65);
+
+    }
+
+
+    .capture-form {
+
+      position:
+        relative;
+
+      padding:
+        24px 5px;
+
+    }
+
+
+    .form-row {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap:
+        10px;
+
+    }
+
+
+    .field {
+
+      margin-bottom:
+        11px;
+
+    }
+
+
+    .field label {
+
+      display:
+        block;
+
+      color:
+        var(--muted);
+
+      font-size:
+        .58rem;
+
+      text-transform:
+        uppercase;
+
+      letter-spacing:
+        .09em;
+
+      margin-bottom:
+        6px;
+
+    }
+
+
+    .field input,
+    .field select,
+    .field textarea {
+
+      width:
+        100%;
+
+      padding:
+        11px 12px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        10px;
+
+      outline:
+        none;
+
+      color:
+        var(--ivory);
+
+      background:
+        rgba(0,0,0,.28);
+
+      transition:
+        .2s;
+
+    }
+
+
+    .field textarea {
+
+      min-height:
+        75px;
+
+      resize:
+        vertical;
+
+    }
+
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+
+      border-color:
+        var(--brass);
+
+      box-shadow:
+        0 0 0 3px rgba(196,154,82,.06);
+
+    }
+
+
+    .field select option {
+
+      background:
+        #101010;
+
+    }
+
+
+    .capture-submit {
+
+      width:
+        100%;
+
+      margin-top:
+        4px;
+
+    }
+
+
+    .capture-footer {
+
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      align-items:
+        center;
+
+      margin-top:
+        14px;
+
+      color:
+        var(--muted);
+
+      font-size:
+        .57rem;
+
+    }
+
+
+    /* =========================================================
+       CAPTURE OUTPUT
+    ========================================================= */
+
+    .capture-output {
+
+      display:
+        none;
+
+      padding:
+        20px;
+
+      margin:
+        4px 0;
+
+      border:
+        1px solid var(--border-brass);
+
+      border-radius:
+        17px;
+
+      background:
+        rgba(196,154,82,.045);
+
+    }
+
+
+    .output-header {
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        space-between;
+
+      margin-bottom:
+        13px;
+
+    }
+
+
+    .lead-badge {
+
+      padding:
+        5px 8px;
+
+      border:
+        1px solid rgba(157,189,145,.25);
+
+      border-radius:
+        999px;
+
+      color:
+        var(--green);
+
+      font-size:
+        .55rem;
+
+      text-transform:
+        uppercase;
+
+      letter-spacing:
+        .08em;
+
+    }
+
+
+    .output-grid {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap:
+        8px;
+
+    }
+
+
+    .output-item {
+
+      padding:
+        10px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        10px;
+
+      background:
+        rgba(0,0,0,.16);
+
+    }
+
+
+    .output-item span {
+
+      display:
+        block;
+
+      color:
+        var(--muted);
+
+      font-size:
+        .52rem;
+
+      text-transform:
+        uppercase;
+
+    }
+
+
+    .output-item strong {
+
+      display:
+        block;
+
+      margin-top:
+        3px;
+
+      font-size:
+        .72rem;
+
+      overflow:
+        hidden;
+
+      text-overflow:
+        ellipsis;
+
+      white-space:
+        nowrap;
+
+    }
+
+
+    /* =========================================================
+       SECTION
+    ========================================================= */
+
+    section {
+
+      padding:
+        110px 0;
+
+    }
+
+
+    .section-heading {
+
+      max-width:
+        720px;
+
+      margin-bottom:
+        55px;
+
+    }
+
+
+    .section-heading h2 {
+
+      font-family:
+        Fraunces,
+        serif;
+
+      font-size:
+        clamp(2.6rem,5vw,4.3rem);
+
+      line-height:
+        .98;
+
+      letter-spacing:
+        -.05em;
+
+      font-weight:
+        500;
+
+      margin:
+        17px 0;
+
+    }
+
+
+    .section-heading h2 em {
+
+      color:
+        var(--brass-light);
+
+    }
+
+
+    .section-heading p {
+
+      color:
+        var(--muted);
+
+      max-width:
+        650px;
+
+    }
+
+
+    /* =========================================================
+       FEATURES
+    ========================================================= */
+
+    .feature-grid {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(3,1fr);
+
+      gap:
+        14px;
+
+    }
+
+
+    .feature-card {
+
+      min-height:
+        260px;
+
+      padding:
+        27px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        22px;
+
+      background:
+        rgba(255,255,255,.018);
+
+      transition:
+        .3s;
+
+    }
+
+
+    .feature-card:hover {
+
+      transform:
+        translateY(-5px);
+
+      border-color:
+        var(--border-brass);
+
+      background:
+        rgba(196,154,82,.035);
+
+    }
+
+
+    .feature-number {
+
+      color:
+        var(--brass);
+
+      font-family:
+        "DM Mono",
+        monospace;
+
+      font-size:
+        .68rem;
+
+    }
+
+
+    .feature-card h3 {
+
+      font-size:
+        1.02rem;
+
+      margin:
+        47px 0 10px;
+
+    }
+
+
+    .feature-card p {
+
+      color:
+        var(--muted);
+
+      font-size:
+        .81rem;
+
+      line-height:
+        1.75;
+
+    }
+
+
+    /* =========================================================
+       WORKFLOW
+    ========================================================= */
+
+    .workflow {
+
+      border-top:
+        1px solid var(--border);
+
+      border-bottom:
+        1px solid var(--border);
+
+      background:
+        rgba(255,255,255,.008);
+
+    }
+
+
+    .workflow-grid {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        .8fr 1.2fr;
+
+      gap:
+        80px;
+
+    }
+
+
+    .workflow-list {
+
+      display:
+        flex;
+
+      flex-direction:
+        column;
+
+    }
+
+
+    .workflow-item {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        48px 1fr;
+
+      gap:
+        18px;
+
+      padding:
+        23px 0;
+
+      border-bottom:
+        1px solid var(--border);
+
+    }
+
+
+    .workflow-number {
+
+      width:
+        38px;
+
+      height:
+        38px;
+
+      display:
+        grid;
+
+      place-items:
+        center;
+
+      border:
+        1px solid var(--border-brass);
+
+      border-radius:
+        50%;
+
+      color:
+        var(--brass-light);
+
+      font-family:
+        "DM Mono",
+        monospace;
+
+      font-size:
+        .65rem;
+
+    }
+
+
+    .workflow-item h3 {
+
+      font-size:
+        .96rem;
+
+      margin-bottom:
+        4px;
+
+    }
+
+
+    .workflow-item p {
+
+      color:
+        var(--muted);
+
+      font-size:
+        .78rem;
+
+    }
+
+
+    /* =========================================================
+       LEAD STREAM
+    ========================================================= */
+
+    .stream {
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        28px;
+
+      overflow:
+        hidden;
+
+      background:
+        rgba(255,255,255,.02);
+
+    }
+
+
+    .stream-header {
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        space-between;
+
+      padding:
+        18px 21px;
+
+      border-bottom:
+        1px solid var(--border);
+
+    }
+
+
+    .stream-title {
+
+      font-size:
+        .8rem;
+
+      font-weight:
+        600;
+
+    }
+
+
+    .stream-live {
+
+      color:
+        var(--green);
+
+      font-size:
+        .58rem;
+
+      text-transform:
+        uppercase;
+
+      letter-spacing:
+        .1em;
+
+    }
+
+
+    .lead-row {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        1.2fr 1fr .8fr .8fr;
+
+      align-items:
+        center;
+
+      gap:
+        14px;
+
+      padding:
+        16px 20px;
+
+      border-bottom:
+        1px solid var(--border);
+
+    }
+
+
+    .lead-row:last-child {
+
+      border-bottom:
+        none;
+
+    }
+
+
+    .lead-row.header {
+
+      color:
+        var(--muted);
+
+      font-size:
+        .57rem;
+
+      text-transform:
+        uppercase;
+
+      letter-spacing:
+        .08em;
+
+    }
+
+
+    .lead-person {
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      gap:
+        10px;
+
+    }
+
+
+    .avatar {
+
+      width:
+        29px;
+
+      height:
+        29px;
+
+      display:
+        grid;
+
+      place-items:
+        center;
+
+      border:
+        1px solid var(--border-brass);
+
+      border-radius:
+        50%;
+
+      color:
+        var(--brass-light);
+
+      font-size:
+        .58rem;
+
+    }
+
+
+    .lead-name {
+
+      font-size:
+        .72rem;
+
+    }
+
+
+    .lead-company {
+
+      color:
+        var(--muted);
+
+      font-size:
+        .61rem;
+
+    }
+
+
+    .lead-source,
+    .lead-time {
+
+      color:
+        var(--ivory-soft);
+
+      font-size:
+        .65rem;
+
+    }
+
+
+    .lead-status {
+
+      color:
+        var(--green);
+
+      font-size:
+        .61rem;
+
+    }
+
+
+    /* =========================================================
+       VALUE METRICS
+    ========================================================= */
+
+    .metrics {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(4,1fr);
+
+      gap:
+        10px;
+
+    }
+
+
+    .metric {
+
+      padding:
+        24px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        20px;
+
+      background:
+        rgba(255,255,255,.018);
+
+    }
+
+
+    .metric span {
+
+      display:
+        block;
+
+      color:
+        var(--muted);
+
+      font-size:
+        .58rem;
+
+      text-transform:
+        uppercase;
+
+      letter-spacing:
+        .08em;
+
+    }
+
+
+    .metric strong {
+
+      display:
+        block;
+
+      margin:
+        7px 0 2px;
+
+      font-family:
+        Fraunces,
+        serif;
+
+      font-size:
+        1.8rem;
+
+      font-weight:
+        500;
+
+    }
+
+
+    .metric small {
+
+      color:
+        var(--green);
+
+      font-size:
+        .6rem;
+
+    }
+
+
+    /* =========================================================
+       DEMO
+    ========================================================= */
+
+    .demo-grid {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap:
+        15px;
+
+    }
+
+
+    .demo-card {
+
+      min-height:
+        300px;
+
+      padding:
+        29px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        24px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,.035),
+          rgba(255,255,255,.012)
+        );
+
+    }
+
+
+    .demo-card h3 {
+
+      font-family:
+        Fraunces,
+        serif;
+
+      font-size:
+        1.65rem;
+
+      font-weight:
+        500;
+
+      margin:
+        18px 0 10px;
+
+    }
+
+
+    .demo-card p {
+
+      color:
+        var(--muted);
+
+      font-size:
+        .8rem;
+
+    }
+
+
+    .conversation {
+
+      margin-top:
+        25px;
+
+    }
+
+
+    .message {
+
+      max-width:
+        82%;
+
+      padding:
+        11px 13px;
+
+      margin-bottom:
+        8px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        13px;
+
+      color:
+        var(--ivory-soft);
+
+      font-size:
+        .68rem;
+
+    }
+
+
+    .message.ai {
+
+      margin-left:
+        auto;
+
+      border-color:
+        var(--border-brass);
+
+      background:
+        rgba(196,154,82,.045);
+
+    }
+
+
+    /* =========================================================
+       SECURITY / TRUST
+    ========================================================= */
+
+    .trust-grid {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(3,1fr);
+
+      gap:
+        14px;
+
+    }
+
+
+    .trust-card {
+
+      padding:
+        27px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        21px;
+
+      background:
+        rgba(255,255,255,.018);
+
+    }
+
+
+    .trust-icon {
+
+      width:
+        39px;
+
+      height:
+        39px;
+
+      border:
+        1px solid var(--border-brass);
+
+      border-radius:
+        11px;
+
+      display:
+        grid;
+
+      place-items:
+        center;
+
+      color:
+        var(--brass-light);
+
+      font-family:
+        "DM Mono",
+        monospace;
+
+      font-size:
+        .65rem;
+
+    }
+
+
+    .trust-card h3 {
+
+      margin:
+        21px 0 8px;
+
+      font-size:
+        .95rem;
+
+    }
+
+
+    .trust-card p {
+
+      color:
+        var(--muted);
+
+      font-size:
+        .77rem;
+
+    }
+
+
+    /* =========================================================
+       PRICING
+    ========================================================= */
+
+    .pricing-grid {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(3,1fr);
+
+      gap:
+        14px;
+
+    }
+
+
+    .price-card {
+
+      position:
+        relative;
+
+      padding:
+        29px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        23px;
+
+      background:
+        rgba(255,255,255,.018);
+
+    }
+
+
+    .price-card.featured {
+
+      border-color:
+        var(--border-brass);
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(196,154,82,.075),
+          rgba(255,255,255,.018)
+        );
+
+    }
+
+
+    .popular {
+
+      position:
+        absolute;
+
+      top:
+        20px;
+
+      right:
+        20px;
+
+      color:
+        var(--brass-light);
+
+      font-size:
+        .54rem;
+
+      text-transform:
+        uppercase;
+
+      letter-spacing:
+        .1em;
+
+    }
+
+
+    .price-card h3 {
+
+      font-family:
+        Fraunces,
+        serif;
+
+      font-size:
+        1.4rem;
+
+      font-weight:
+        500;
+
+    }
+
+
+    .price {
+
+      margin:
+        20px 0 4px;
+
+      font-family:
+        Fraunces,
+        serif;
+
+      font-size:
+        2.25rem;
+
+    }
+
+
+    .price span {
+
+      color:
+        var(--muted);
+
+      font-family:
+        Inter,
+        sans-serif;
+
+      font-size:
+        .67rem;
+
+    }
+
+
+    .price-card > p {
+
+      color:
+        var(--muted);
+
+      font-size:
+        .76rem;
+
+    }
+
+
+    .price-list {
+
+      list-style:
+        none;
+
+      margin:
+        22px 0;
+
+    }
+
+
+    .price-list li {
+
+      padding:
+        8px 0;
+
+      border-bottom:
+        1px solid rgba(255,255,255,.05);
+
+      color:
+        var(--ivory-soft);
+
+      font-size:
+        .73rem;
+
+    }
+
+
+    .price-list li::before {
+
+      content:
+        "✓";
+
+      color:
+        var(--brass);
+
+      margin-right:
+        8px;
+
+    }
+
+
+    .price-card .btn {
+
+      width:
+        100%;
+
+    }
+
+
+    /* =========================================================
+       FINAL CTA
+    ========================================================= */
+
+    .final-cta {
+
+      padding-bottom:
+        135px;
+
+    }
+
+
+    .cta-box {
+
+      padding:
+        75px 25px;
+
+      border:
+        1px solid var(--border-brass);
+
+      border-radius:
+        33px;
+
+      text-align:
+        center;
+
+      background:
+
+        radial-gradient(
+          circle at 50% 0%,
+          rgba(196,154,82,.12),
+          transparent 48%
+        ),
+
+        rgba(255,255,255,.018);
+
+    }
+
+
+    .cta-box h2 {
+
+      max-width:
+        800px;
+
+      margin:
+        18px auto;
+
+      font-family:
+        Fraunces,
+        serif;
+
+      font-size:
+        clamp(2.8rem,6vw,5rem);
+
+      line-height:
+        .98;
+
+      letter-spacing:
+        -.055em;
+
+      font-weight:
+        500;
+
+    }
+
+
+    .cta-box h2 em {
+
+      color:
+        var(--brass-light);
+
+    }
+
+
+    .cta-box p {
+
+      max-width:
+        620px;
+
+      margin:
+        auto;
+
+      color:
+        var(--muted);
+
+    }
+
+
+    .cta-box .btn {
+
+      margin-top:
+        30px;
+
+    }
+
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    footer {
+
+      padding:
+        40px 0;
+
+      border-top:
+        1px solid var(--border);
+
+    }
+
+
+    .footer-inner {
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        space-between;
+
+      gap:
+        20px;
+
+    }
+
+
+    .footer-copy,
+    .footer-links a {
+
+      color:
+        var(--muted);
+
+      font-size:
+        .65rem;
+
+    }
+
+
+    .footer-links {
+
+      display:
+        flex;
+
+      gap:
+        20px;
+
+    }
+
+
+    /* =========================================================
+       REVEAL ANIMATION
+    ========================================================= */
+
+    .reveal {
+
+      opacity:
+        0;
+
+      transform:
+        translateY(25px);
+
+      transition:
+        opacity .7s ease,
+        transform .7s ease;
+
+    }
+
+
+    .reveal.visible {
+
+      opacity:
+        1;
+
+      transform:
+        translateY(0);
+
+    }
+
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+    @media(max-width:900px) {
+
+      .hero-grid,
+      .workflow-grid,
+      .demo-grid {
+
+        grid-template-columns:
+          1fr;
+
+      }
+
+
+      .feature-grid,
+      .pricing-grid,
+      .trust-grid {
+
+        grid-template-columns:
+          1fr 1fr;
+
+      }
+
+
+      .metrics {
+
+        grid-template-columns:
+          1fr 1fr;
+
+      }
+
+    }
+
+
+    @media(max-width:650px) {
+
+      .container {
+
+        width:
+          calc(100% - 26px);
+
+      }
+
+
+      .nav-links {
+
+        display:
+          none;
+
+      }
+
+
+      .hero {
+
+        padding-top:
+          140px;
+
+      }
+
+
+      h1 {
+
+        font-size:
+          3.5rem;
+
+      }
+
+
+      section {
+
+        padding:
+          80px 0;
+
+      }
+
+
+      .feature-grid,
+      .pricing-grid,
+      .trust-grid,
+      .metrics {
+
+        grid-template-columns:
+          1fr;
+
+      }
+
+
+      .form-row {
+
+        grid-template-columns:
+          1fr;
+
+      }
+
+
+      .lead-row {
+
+        grid-template-columns:
+          1.3fr .8fr .7fr;
+
+      }
+
+
+      .lead-row div:nth-child(4) {
+
+        display:
+          none;
+
+      }
+
+
+      .output-grid {
+
+        grid-template-columns:
+          1fr;
+
+      }
+
+
+      .footer-inner {
+
+        flex-direction:
+          column;
+
+        align-items:
+          flex-start;
+
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- =======================================================
+       NAV
+  ======================================================== -->
+
+  <nav>
+
+    <div class="container nav-inner">
+
+      <a href="#" class="logo">
+
+        <span class="logo-mark"></span>
+
+        OrionPulse
+
+      </a>
+
+
+      <div class="nav-links">
+
+        <a href="#features">
+          Capabilities
+        </a>
+
+        <a href="#workflow">
+          Workflow
+        </a>
+
+        <a href="#stream">
+          Lead Stream
+        </a>
+
+        <a href="#pricing">
+          Pricing
+        </a>
+
+        <a href="#demo" class="nav-cta">
+          Try Agent
+        </a>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+
+  <!-- =======================================================
+       HERO
+  ======================================================== -->
+
+  <header class="hero">
+
+    <div class="container hero-grid">
+
+
+      <div class="reveal">
+
+        <div class="eyebrow">
+          Lead Generation Intelligence
+        </div>
+
+
+        <h1>
+
+          Turn every<br>
+
+          conversation into<br>
+
+          a <em>lead.</em>
+
+        </h1>
+
+
+        <p class="hero-copy">
+
+          The AI Lead Capture Agent captures visitor information,
+          understands intent and turns website conversations into
+          structured business leads—automatically.
+
+        </p>
+
+
+        <div class="hero-actions">
+
+          <a
+            href="#demo"
+            class="btn btn-primary"
+          >
+            Capture a Lead →
+          </a>
+
+
+          <a
+            href="#workflow"
+            class="btn btn-secondary"
+          >
+            See How It Works
+          </a>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- CAPTURE CONSOLE -->
+
+      <div class="capture-console reveal">
+
+
+        <div class="console-header">
+
+          <div class="console-title">
+            AI Lead Capture Console
+          </div>
+
+
+          <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            Agent Active
+
+          </div>
+
+        </div>
+
+
+
+        <div class="capture-form">
+
+
+          <div
+            id="captureForm"
+          >
+
+
+            <div class="form-row">
+
+              <div class="field">
+
+                <label>
+                  Full Name
+                </label>
+
+                <input
+                  id="leadName"
+                  type="text"
+                  placeholder="Your name"
+                >
+
+              </div>
+
+
+              <div class="field">
+
+                <label>
+                  Business
+                </label>
+
+                <input
+                  id="leadBusiness"
+                  type="text"
+                  placeholder="Company name"
+                >
+
+              </div>
+
+            </div>
+
+
+
+            <div class="form-row">
+
+              <div class="field">
+
+                <label>
+                  Email
+                </label>
+
+                <input
+                  id="leadEmail"
+                  type="email"
+                  placeholder="you@company.com"
+                >
+
+              </div>
+
+
+              <div class="field">
+
+                <label>
+                  Phone
+                </label>
+
+                <input
+                  id="leadPhone"
+                  type="tel"
+                  placeholder="+91"
+                >
+
+              </div>
+
+            </div>
+
+
+
+            <div class="field">
+
+              <label>
+                Website
+              </label>
+
+              <input
+                id="leadWebsite"
+                type="url"
+                placeholder="https://yourwebsite.com"
+              >
+
+            </div>
+
+
+
+            <div class="form-row">
+
+              <div class="field">
+
+                <label>
+                  Interested In
+                </label>
+
+                <select id="leadInterest">
+
+                  <option value="">
+                    Select service
+                  </option>
+
+                  <option>
+                    AI Automation
+                  </option>
+
+                  <option>
+                    Website Development
+                  </option>
+
+                  <option>
+                    Digital Marketing
+                  </option>
+
+                  <option>
+                    SEO
+                  </option>
+
+                  <option>
+                    AI Agents
+                  </option>
+
+                  <option>
+                    Other
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <div class="field">
+
+                <label>
+                  Approx. Budget
+                </label>
+
+                <select id="leadBudget">
+
+                  <option value="">
+                    Select budget
+                  </option>
+
+                  <option>
+                    Under ₹25,000
+                  </option>
+
+                  <option>
+                    ₹25,000 – ₹50,000
+                  </option>
+
+                  <option>
+                    ₹50,000 – ₹1 Lakh
+                  </option>
+
+                  <option>
+                    ₹1 Lakh+
+                  </option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="field">
+
+              <label>
+                What would you like to automate?
+              </label>
+
+              <textarea
+                id="leadMessage"
+                placeholder="Tell us briefly about your requirement..."
+              ></textarea>
+
+            </div>
+
+
+
+            <button
+              class="btn btn-primary capture-submit"
+              onclick="captureLead()"
+            >
+
+              Capture My Requirement →
+
+            </button>
+
+
+            <div class="capture-footer">
+
+              <span>
+                AI-powered qualification
+              </span>
+
+              <span>
+                Secure lead routing
+              </span>
+
+            </div>
+
+
+          </div>
+
+
+
+          <!-- OUTPUT -->
+
+          <div
+            id="captureOutput"
+            class="capture-output"
+          >
+
+            <div class="output-header">
+
+              <div class="eyebrow">
+                Lead Captured
+              </div>
+
+              <div class="lead-badge">
+                New Lead
+              </div>
+
+            </div>
+
+
+            <div class="output-grid">
+
+
+              <div class="output-item">
+
+                <span>
+                  Name
+                </span>
+
+                <strong id="outputName">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="output-item">
+
+                <span>
+                  Business
+                </span>
+
+                <strong id="outputBusiness">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="output-item">
+
+                <span>
+                  Email
+                </span>
+
+                <strong id="outputEmail">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="output-item">
+
+                <span>
+                  Phone
+                </span>
+
+                <strong id="outputPhone">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="output-item">
+
+                <span>
+                  Interest
+                </span>
+
+                <strong id="outputInterest">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="output-item">
+
+                <span>
+                  Budget
+                </span>
+
+                <strong id="outputBudget">
+                  —
+                </strong>
+
+              </div>
+
+
+            </div>
+
+
+            <button
+              onclick="resetCapture()"
+              class="btn btn-secondary"
+              style="width:100%;margin-top:12px;"
+            >
+
+              Capture Another Lead
+
+            </button>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- =======================================================
+       FEATURES
+  ======================================================== -->
+
+  <section id="features">
+
+    <div class="container">
+
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          Capture Engine
+        </div>
+
+
+        <h2>
+
+          Don't let<br>
+
+          <em>intent</em>
+
+          disappear.
+
+        </h2>
+
+
+        <p>
+
+          The agent turns anonymous website traffic and conversations
+          into structured, actionable lead records.
+
+        </p>
+
+      </div>
+
+
+
+      <div class="feature-grid">
+
+
+        <article class="feature-card reveal">
+
+          <div class="feature-number">
+            01 / CAPTURE
+          </div>
+
+          <h3>
+            Intelligent Lead Forms
+          </h3>
+
+          <p>
+            Capture name, email, phone, business, website,
+            requirements and other qualification information
+            through an intelligent interface.
+          </p>
+
+        </article>
+
+
+
+        <article class="feature-card reveal">
+
+          <div class="feature-number">
+            02 / CONVERSATION
+          </div>
+
+          <h3>
+            Conversational Capture
+          </h3>
+
+          <p>
+            Let visitors explain what they need naturally instead
+            of forcing them through rigid traditional forms.
+          </p>
+
+        </article>
+
+
+
+        <article class="feature-card reveal">
+
+          <div class="feature-number">
+            03 / CONTEXT
+          </div>
+
+          <h3>
+            Lead Context
+          </h3>
+
+          <p>
+            Capture what the visitor wants, why they want it and
+            what business problem they are trying to solve.
+          </p>
+
+        </article>
+
+
+
+        <article class="feature-card reveal">
+
+          <div class="feature-number">
+            04 / STRUCTURE
+          </div>
+
+          <h3>
+            Structured Records
+          </h3>
+
+          <p>
+            Convert conversations and submissions into clean,
+            structured lead information ready for CRM or sales teams.
+          </p>
+
+        </article>
+
+
+
+        <article class="feature-card reveal">
+
+          <div class="feature-number">
+            05 / ROUTING
+          </div>
+
+          <h3>
+            Instant Lead Routing
+          </h3>
+
+          <p>
+            Route captured leads toward email, CRM, spreadsheets,
+            automation workflows or sales representatives.
+          </p>
+
+        </article>
+
+
+
+        <article class="feature-card reveal">
+
+          <div class="feature-number">
+            06 / AVAILABILITY
+          </div>
+
+          <h3>
+            24/7 Lead Capture
+          </h3>
+
+          <p>
+            Capture opportunities even when your team is offline,
+            after business hours or unavailable.
+          </p>
+
+        </article>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =======================================================
+       WORKFLOW
+  ======================================================== -->
+
+  <section
+    id="workflow"
+    class="workflow"
+  >
+
+    <div class="container workflow-grid">
+
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          Agent Workflow
+        </div>
+
+
+        <h2>
+
+          From visitor<br>
+
+          to <em>opportunity.</em>
+
+        </h2>
+
+
+        <p>
+
+          A simple five-stage system designed to reduce friction
+          between interest and sales follow-up.
+
+        </p>
+
+      </div>
+
+
+
+      <div class="workflow-list">
+
+
+        <div class="workflow-item reveal">
+
+          <div class="workflow-number">
+            01
+          </div>
+
+          <div>
+
+            <h3>
+              Visitor Arrives
+            </h3>
+
+            <p>
+              A potential customer lands on the website,
+              campaign page or digital experience.
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="workflow-item reveal">
+
+          <div class="workflow-number">
+            02
+          </div>
+
+          <div>
+
+            <h3>
+              Agent Engages
+            </h3>
+
+            <p>
+              The AI invites the visitor to explain what
+              they are looking for.
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="workflow-item reveal">
+
+          <div class="workflow-number">
+            03
+          </div>
+
+          <div>
+
+            <h3>
+              Information Captured
+            </h3>
+
+            <p>
+              Contact details, business information and
+              requirements are collected.
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="workflow-item reveal">
+
+          <div class="workflow-number">
+            04
+          </div>
+
+          <div>
+
+            <h3>
+              Lead Structured
+            </h3>
+
+            <p>
+              The information becomes a clean lead record
+              ready for downstream systems.
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="workflow-item reveal">
+
+          <div class="workflow-number">
+            05
+          </div>
+
+          <div>
+
+            <h3>
+              Sales Gets the Opportunity
+            </h3>
+
+            <p>
+              The captured lead can be routed to the appropriate
+              sales or business development workflow.
+            </p>
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =======================================================
+       LIVE LEAD STREAM
+  ======================================================== -->
+
+  <section id="stream">
+
+    <div class="container">
+
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          Lead Intelligence
+        </div>
+
+
+        <h2>
+
+          Every new lead<br>
+
+          <em>has a signal.</em>
+
+        </h2>
+
+
+        <p>
+
+          See how a structured lead stream can give your team
+          immediate visibility into incoming opportunities.
+
+        </p>
+
+      </div>
+
+
+
+      <div class="stream reveal">
+
+
+        <div class="stream-header">
+
+          <div class="stream-title">
+            Incoming Lead Stream
+          </div>
+
+          <div class="stream-live">
+            ● Live Processing
+          </div>
+
+        </div>
+
+
+
+        <div class="lead-row header">
+
+          <div>
+            Lead
+          </div>
+
+          <div>
+            Company
+          </div>
+
+          <div>
+            Source
+          </div>
+
+          <div>
+            Status
+          </div>
+
+        </div>
+
+
+
+        <div class="lead-row">
+
+          <div class="lead-person">
+
+            <div class="avatar">
+              AS
+            </div>
+
+            <div>
+
+              <div class="lead-name">
+                Arjun Sharma
+              </div>
+
+              <div class="lead-company">
+                GrowthTech
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="lead-company">
+            GrowthTech
+          </div>
+
+          <div class="lead-source">
+            Website
+          </div>
+
+          <div class="lead-status">
+            Captured
+          </div>
+
+        </div>
+
+
+
+        <div class="lead-row">
+
+          <div class="lead-person">
+
+            <div class="avatar">
+              RK
+            </div>
+
+            <div>
+
+              <div class="lead-name">
+                Riya Kapoor
+              </div>
+
+              <div class="lead-company">
+                Urban Retail
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="lead-company">
+            Urban Retail
+          </div>
+
+          <div class="lead-source">
+            Campaign
+          </div>
+
+          <div class="lead-status">
+            Captured
+          </div>
+
+        </div>
+
+
+
+        <div class="lead-row">
+
+          <div class="lead-person">
+
+            <div class="avatar">
+              MP
+            </div>
+
+            <div>
+
+              <div class="lead-name">
+                Manish Patel
+              </div>
+
+              <div class="lead-company">
+                Nova Systems
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="lead-company">
+            Nova Systems
+          </div>
+
+          <div class="lead-source">
+            Landing Page
+          </div>
+
+          <div class="lead-status">
+            Captured
+          </div>
+
+        </div>
+
+
+
+        <div class="lead-row">
+
+          <div class="lead-person">
+
+            <div class="avatar">
+              NS
+            </div>
+
+            <div>
+
+              <div class="lead-name">
+                Neha Singh
+              </div>
+
+              <div class="lead-company">
+                ScaleWorks
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="lead-company">
+            ScaleWorks
+          </div>
+
+          <div class="lead-source">
+            Organic
+          </div>
+
+          <div class="lead-status">
+            Captured
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =======================================================
+       METRICS
+  ======================================================== -->
+
+  <section>
+
+    <div class="container">
+
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          Business Impact
+        </div>
+
+
+        <h2>
+
+          Capture more<br>
+
+          <em>opportunity.</em>
+
+        </h2>
+
+      </div>
+
+
+
+      <div class="metrics">
+
+
+        <div class="metric reveal">
+
+          <span>
+            Lead Capture
+          </span>
+
+          <strong>
+            24/7
+          </strong>
+
+          <small>
+            Always available
+          </small>
+
+        </div>
+
+
+
+        <div class="metric reveal">
+
+          <span>
+            Response Speed
+          </span>
+
+          <strong>
+            Instant
+          </strong>
+
+          <small>
+            Automated capture
+          </small>
+
+        </div>
+
+
+
+        <div class="metric reveal">
+
+          <span>
+            Data Structure
+          </span>
+
+          <strong>
+            100%
+          </strong>
+
+          <small>
+            Organized records
+          </small>
+
+        </div>
+
+
+
+        <div class="metric reveal">
+
+          <span>
+            Human Effort
+          </span>
+
+          <strong>
+            ↓
+          </strong>
+
+          <small>
+            Less manual entry
+          </small>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =======================================================
+       DEMO
+  ======================================================== -->
+
+  <section id="demo">
+
+    <div class="container">
+
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          Conversational Experience
+        </div>
+
+
+        <h2>
+
+          A form that<br>
+
+          <em>feels human.</em>
+
+        </h2>
+
+
+        <p>
+
+          The experience can combine structured data capture
+          with natural conversation to reduce friction.
+
+        </p>
+
+      </div>
+
+
+
+      <div class="demo-grid">
+
+
+        <div class="demo-card reveal">
+
+          <div class="eyebrow">
+            Visitor
+          </div>
+
+
+          <h3>
+            "I need help automating my business."
+          </h3>
+
+
+          <p>
+            Instead of immediately presenting a long form,
+            the agent can guide the visitor toward the information
+            needed to understand the opportunity.
+          </p>
+
+
+          <div class="conversation">
+
+            <div class="message">
+
+              Visitor: I want to automate lead follow-up.
+
+            </div>
+
+
+            <div class="message ai">
+
+              AI: Absolutely. What type of business are you
+              running and approximately how many leads do
+              you receive each month?
+
+            </div>
+
+
+            <div class="message">
+
+              Visitor: We run a real estate company and get
+              around 300 enquiries.
+
+            </div>
+
+
+            <div class="message ai">
+
+              AI: Great. I can capture that requirement and
+              connect it with the appropriate solution.
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="demo-card reveal">
+
+          <div class="eyebrow">
+            Structured Output
+          </div>
+
+
+          <h3>
+            Conversation → Lead
+          </h3>
+
+
+          <p>
+            The unstructured conversation can be transformed
+            into structured business information for your sales
+            workflow.
+          </p>
+
+
+          <div style="margin-top:25px;">
+
+            <div class="output-item" style="margin-bottom:8px;">
+              <span>Industry</span>
+              <strong>Real Estate</strong>
+            </div>
+
+
+            <div class="output-item" style="margin-bottom:8px;">
+              <span>Requirement</span>
+              <strong>Lead Follow-up Automation</strong>
+            </div>
+
+
+            <div class="output-item" style="margin-bottom:8px;">
+              <span>Monthly Enquiries</span>
+              <strong>~300</strong>
+            </div>
+
+
+            <div class="output-item">
+              <span>Lead Signal</span>
+              <strong style="color:var(--green);">
+                High Intent
+              </strong>
+            </div>
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =======================================================
+       TRUST
+  ======================================================== -->
+
+  <section>
+
+    <div class="container">
+
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          Built for Business
+        </div>
+
+
+        <h2>
+
+          Capture without<br>
+
+          <em>creating friction.</em>
+
+        </h2>
+
+      </div>
+
+
+
+      <div class="trust-grid">
+
+
+        <div class="trust-card reveal">
+
+          <div class="trust-icon">
+            01
+          </div>
+
+          <h3>
+            Custom Questions
+          </h3>
+
+          <p>
+            Ask only the questions that matter for your
+            particular business, offer and sales process.
+          </p>
+
+        </div>
+
+
+
+        <div class="trust-card reveal">
+
+          <div class="trust-icon">
+            02
+          </div>
+
+          <h3>
+            Flexible Routing
+          </h3>
+
+          <p>
+            Connect captured leads with the systems your
+            business already uses through appropriate integrations.
+          </p>
+
+        </div>
+
+
+
+        <div class="trust-card reveal">
+
+          <div class="trust-icon">
+            03
+          </div>
+
+          <h3>
+            Human Handoff
+          </h3>
+
+          <p>
+            When a conversation requires a person, the lead
+            can be transferred into a human sales workflow.
+          </p>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =======================================================
+       PRICING
+  ======================================================== -->
+
+  <section id="pricing">
+
+    <div class="container">
+
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">
+          Deploy the Agent
+        </div>
+
+
+        <h2>
+
+          Start capturing<br>
+
+          <em>better leads.</em>
+
+        </h2>
+
+      </div>
+
+
+
+      <div class="pricing-grid">
+
+
+        <div class="price-card reveal">
+
+          <h3>
+            Starter
+          </h3>
+
+
+          <div class="price">
+            ₹999
+            <span>/ month</span>
+          </div>
+
+
+          <p>
+            For small businesses beginning to automate lead capture.
+          </p>
+
+
+          <ul class="price-list">
+
+            <li>
+              AI lead capture
+            </li>
+
+            <li>
+              Custom form fields
+            </li>
+
+            <li>
+              Lead notifications
+            </li>
+
+            <li>
+              Basic lead records
+            </li>
+
+            <li>
+              Website deployment
+            </li>
+
+          </ul>
+
+
+          <a
+            href="#demo"
+            class="btn btn-secondary"
+          >
+            Start Capturing
+          </a>
+
+        </div>
+
+
+
+        <div class="price-card featured reveal">
+
+          <div class="popular">
+            Most Popular
+          </div>
+
+
+          <h3>
+            Growth
+          </h3>
+
+
+          <div class="price">
+            ₹2,999
+            <span>/ month</span>
+          </div>
+
+
+          <p>
+            For businesses actively generating and managing leads.
+          </p>
+
+
+          <ul class="price-list">
+
+            <li>
+              Advanced AI capture
+            </li>
+
+            <li>
+              Conversational capture
+            </li>
+
+            <li>
+              Lead qualification fields
+            </li>
+
+            <li>
+              Email routing
+            </li>
+
+            <li>
+              CRM-ready records
+            </li>
+
+            <li>
+              Analytics
+            </li>
+
+          </ul>
+
+
+          <a
+            href="#demo"
+            class="btn btn-primary"
+          >
+            Deploy Agent
+          </a>
+
+        </div>
+
+
+
+        <div class="price-card reveal">
+
+          <h3>
+            Enterprise
+          </h3>
+
+
+          <div class="price">
+            Custom
+          </div>
+
+
+          <p>
+            For organizations requiring advanced lead infrastructure.
+          </p>
+
+
+          <ul class="price-list">
+
+            <li>
+              Multi-channel capture
+            </li>
+
+            <li>
+              Custom workflows
+            </li>
+
+            <li>
+              CRM integrations
+            </li>
+
+            <li>
+              API integrations
+            </li>
+
+            <li>
+              Advanced analytics
+            </li>
+
+            <li>
+              Custom deployment
+            </li>
+
+          </ul>
+
+
+          <a
+            href="mailto:service@orionpulse.co.in"
+            class="btn btn-secondary"
+          >
+            Talk to OrionPulse
+          </a>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =======================================================
+       CTA
+  ======================================================== -->
+
+  <section class="final-cta">
+
+    <div class="container">
+
+
+      <div class="cta-box reveal">
+
+
+        <div class="eyebrow">
+          OrionPulse Lead Intelligence
+        </div>
+
+
+        <h2>
+
+          Your next customer may already be on your website.
+
+          <em>
+            Capture them.
+          </em>
+
+        </h2>
+
+
+        <p>
+
+          Turn website visitors, campaign traffic and conversations
+          into structured leads your business can actually act on.
+
+        </p>
+
+
+        <a
+          href="#demo"
+          class="btn btn-primary"
+        >
+          Build Your Lead Capture System →
+        </a>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =======================================================
+       FOOTER
+  ======================================================== -->
+
+  <footer>
+
+    <div class="container footer-inner">
+
+
+      <div>
+
+        <div class="logo">
+
+          <span class="logo-mark"></span>
+
+          OrionPulse
+
+        </div>
+
+
+        <div
+          class="footer-copy"
+          style="margin-top:8px;"
+        >
+
+          AI Automation · Digital Growth · Intelligent Systems
+
+        </div>
+
+      </div>
+
+
+      <div class="footer-links">
+
+        <a href="#features">
+          Capabilities
+        </a>
+
+        <a href="#workflow">
+          Workflow
+        </a>
+
+        <a href="#pricing">
+          Pricing
+        </a>
+
+        <a href="mailto:service@orionpulse.co.in">
+          Contact
+        </a>
+
+      </div>
+
+
+    </div>
+
+  </footer>
+
+
+
+  <!-- =======================================================
+       JAVASCRIPT
+  ======================================================== -->
+
+  <script>
+
+
+    /* =======================================================
+       SCROLL REVEAL
+    ======================================================== */
+
+    const revealObserver =
+      new IntersectionObserver(
+
+        entries => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              entry.target.classList.add(
+                "visible"
+              );
+
+            }
+
+          });
+
+        },
+
+        {
+          threshold: .12
+        }
+
+      );
+
+
+    document
+      .querySelectorAll(".reveal")
+      .forEach(element => {
+
+        revealObserver.observe(element);
+
+      });
+
+
+
+    /* =======================================================
+       LEAD CAPTURE
+    ======================================================== */
+
+    function captureLead() {
+
+
+      const name =
+        document
+          .getElementById("leadName")
+          .value
+          .trim();
+
+
+      const business =
+        document
+          .getElementById("leadBusiness")
+          .value
+          .trim();
+
+
+      const email =
+        document
+          .getElementById("leadEmail")
+          .value
+          .trim();
+
+
+      const phone =
+        document
+          .getElementById("leadPhone")
+          .value
+          .trim();
+
+
+      const website =
+        document
+          .getElementById("leadWebsite")
+          .value
+          .trim();
+
+
+      const interest =
+        document
+          .getElementById("leadInterest")
+          .value;
+
+
+      const budget =
+        document
+          .getElementById("leadBudget")
+          .value;
+
+
+      const message =
+        document
+          .getElementById("leadMessage")
+          .value
+          .trim();
+
+
+
+      if (!name || !email || !phone) {
+
+        alert(
+          "Please enter your name, email and phone number."
+        );
+
+        return;
+
+      }
+
+
+
+      /*
+        FRONT-END DEMO
+
+        This standalone page currently demonstrates
+        the lead capture experience locally.
+
+        For production deployment, connect this function
+        to your preferred backend, CRM, email service,
+        webhook or automation platform.
+      */
+
+
+      document
+        .getElementById("outputName")
+        .textContent =
+        name;
+
+
+      document
+        .getElementById("outputBusiness")
+        .textContent =
+        business || "Not provided";
+
+
+      document
+        .getElementById("outputEmail")
+        .textContent =
+        email;
+
+
+      document
+        .getElementById("outputPhone")
+        .textContent =
+        phone;
+
+
+      document
+        .getElementById("outputInterest")
+        .textContent =
+        interest || "Not specified";
+
+
+      document
+        .getElementById("outputBudget")
+        .textContent =
+        budget || "Not specified";
+
+
+
+      document
+        .getElementById("captureForm")
+        .style.display =
+        "none";
+
+
+      document
+        .getElementById("captureOutput")
+        .style.display =
+        "block";
+
+
+
+      console.log(
+        "Lead captured:",
+        {
+          name,
+          business,
+          email,
+          phone,
+          website,
+          interest,
+          budget,
+          message,
+          timestamp:
+            new Date().toISOString()
+        }
+      );
+
+    }
+
+
+
+    /* =======================================================
+       RESET CAPTURE
+    ======================================================== */
+
+    function resetCapture() {
+
+      document
+        .getElementById("captureForm")
+        .style.display =
+        "block";
+
+
+      document
+        .getElementById("captureOutput")
+        .style.display =
+        "none";
+
+
+      document
+        .querySelectorAll(
+          "#captureForm input, #captureForm textarea"
+        )
+        .forEach(field => {
+
+          field.value = "";
+
+        });
+
+
+      document
+        .querySelectorAll(
+          "#captureForm select"
+        )
+        .forEach(field => {
+
+          field.selectedIndex = 0;
+
+        });
+
+    }
+
+
+
+    /* =======================================================
+       BUTTON FEEDBACK
+    ======================================================== */
+
+    document
+      .querySelectorAll(".btn")
+      .forEach(button => {
+
+        button.addEventListener(
+          "mousedown",
+          () => {
+
+            button.style.transform =
+              "scale(.98)";
+
+          }
+        );
+
+
+        button.addEventListener(
+          "mouseup",
+          () => {
+
+            button.style.transform =
+              "";
+
+          }
+        );
+
+      });
+
+
+  </script>
+
+</body>
+</html>
